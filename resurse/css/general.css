@@ -13,6 +13,11 @@ body {
     --culoare-border: #3A506B;
     --culoare-accent: #5BC0BE;
     --culoare-text: #F1F5F9;
+    --culoare-coloana-impara: #172554;
+    --culoare-coloana-para: #1e3a5f;
+    --culoare-hover-rand: #28527a;
+    --culoare-hover-celula: #5bc0be;
+
 
     margin: 0;
     padding: 1.5rem;
@@ -22,7 +27,7 @@ body {
 }
 
 header,
-main > section,
+#grid-pagina > section,
 footer {
     margin-bottom: 1.5rem;
     padding: 1.5rem;
@@ -90,5 +95,214 @@ figcaption {
 
     h1 {
         font-size: 2rem;
+    }
+}
+
+/* Layoutul principal pentru cerința layout-responsive */
+
+#grid-pagina {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-areas:
+        "zona1 zona1 zona1"
+        "zona3 zona2 zona4"
+        "zona5 zona6 zona7"
+        "zona8 zona8 zona8";
+    gap: 1.2rem;
+    width: 100%;
+}
+
+#zona1 {
+    grid-area: zona1;
+}
+
+#zona2 {
+    grid-area: zona2;
+}
+
+#zona3 {
+    grid-area: zona3;
+}
+
+#zona4 {
+    grid-area: zona4;
+}
+
+#zona5 {
+    grid-area: zona5;
+}
+
+#zona6 {
+    grid-area: zona6;
+}
+
+#zona7 {
+    grid-area: zona7;
+}
+
+#zona8 {
+    grid-area: zona8;
+}
+
+#grid-pagina > section {
+    min-width: 0;
+    margin: 0;
+}
+
+#grid-pagina img,
+#grid-pagina iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ecran mediu: două coloane */
+@media screen and (min-width: 701px) and (max-width: 1000px) {
+    html {
+        font-size: 15px;
+        transition: font-size 0.4s ease;
+    }
+
+    #grid-pagina {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "zona1 zona1"
+            "zona2 zona2"
+            "zona3 zona4"
+            "zona5 zona6"
+            "zona7 zona7"
+            "zona8 zona8";
+        gap: 0.8rem;
+    }
+}
+
+/* Ecran mic: o singură coloană */
+@media screen and (max-width: 700px) {
+    html {
+        font-size: 14px;
+        transition: font-size 0.4s ease;
+    }
+
+    #grid-pagina {
+        display: block;
+    }
+
+    #grid-pagina > section {
+        margin-bottom: 1rem;
+    }
+
+    * {
+        animation: none !important;
+    }
+}
+
+.container-iframe {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+.taburi-iframe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 0 1 13rem;
+}
+
+.taburi-iframe a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding: 0.7rem;
+    color: var(--culoare-text);
+    background-color: var(--fundal-principal);
+    border: 2px solid var(--culoare-accent);
+    border-radius: 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.taburi-iframe a:hover {
+    color: var(--fundal-principal);
+    background-color: var(--culoare-accent);
+}
+
+.container-iframe iframe {
+    flex: 1 1 35rem;
+    min-width: 0;
+    border: 2px solid var(--culoare-accent);
+    border-radius: 0.5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .container-iframe {
+        flex-direction: column;
+    }
+
+    .taburi-iframe {
+        flex-direction: column;
+    }
+
+    .container-iframe iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.container-tabel {
+    max-width: 100%;
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.container-tabel table {
+    width: 100%;
+    min-width: 38rem;
+    border-collapse: collapse;
+    color: var(--culoare-text);
+}
+
+.container-tabel caption {
+    caption-side: bottom;
+    padding: 0.7rem;
+    color: var(--culoare-text);
+    background-color: var(--fundal-principal);
+}
+
+.container-tabel th,
+.container-tabel td {
+    padding: 0.7rem;
+    border: 1px solid var(--culoare-border);
+    text-align: left;
+}
+
+.container-tabel .coloana-impara {
+    background-color: var(--culoare-coloana-impara);
+}
+
+.container-tabel .coloana-para {
+    background-color: var(--culoare-coloana-para);
+}
+
+.container-tabel tbody tr {
+    transition: background-color 0.4s ease;
+}
+
+.container-tabel tbody tr:hover td {
+    background-color: var(--culoare-hover-rand);
+}
+
+.container-tabel tbody tr:hover td:hover {
+    background-color: var(--culoare-hover-celula);
+    color: var(--fundal-principal);
+}
+
+@media screen and (max-width: 1000px) {
+    .container-tabel {
+        overflow-x: auto;
     }
 }
